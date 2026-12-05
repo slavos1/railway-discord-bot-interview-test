@@ -1,5 +1,6 @@
 [tools]
 hatch = "latest"
+python = "3.15"
 uv = "latest"
 
 [tasks.bot]
@@ -9,8 +10,14 @@ run = "hatch run bot"
 depends = ["fmt"]
 
 [tasks.api]
+usage = '''
+flag "-r --reload" help="Hot reload" env="RDB_RELOAD" default=""
+'''
 description = "run api"
-run = "hatch run api --host 127.0.0.1 --port 9999 --reload"
+run = """
+#!/usr/bin/env bash
+hatch run api --host 127.0.0.1 --port 9999 $(if [[ ${usage_reload} == true ]]; then echo "--reload"; fi)
+"""
 depends = ["fmt"]
 
 [tasks.fmt]

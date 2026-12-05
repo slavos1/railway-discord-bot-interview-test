@@ -5,8 +5,8 @@ config_roots = ["be", "fe"]
 lockfile = true
 
 [env]
-_.file = ".env"
-API_ROOT = "http://localhost:9999/api"
+RDB_API_ROOT = "@@@set in Railway based on actual name@@@"
+RDB_RELOAD = "true"
 
 [tasks.fmt]
 description = "format files"

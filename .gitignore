@@ -1,3 +1,5 @@
 .env
-.mise/
+.mise/*
+!.mise/locks/
 railway-question.typ
+mise.local.toml

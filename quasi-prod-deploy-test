@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+TMPD=$(mktemp -d)
+TMPF=$TMPD/run.sh
+
+trap "rm -rf '$TMPD'" EXIT
+
+cat >$TMPF <<'EOS'
+set -ueo pipefail
+set -x
+apk update
+apk add curl git gcompat libstdc++
+
+curl -fsSL https://mise.run | sh
+export PATH=$PATH:~/.local/bin
+mise self-update -y --no-plugins
+
+mkdir /tmp/test
+cd /tmp/test
+mise trust
+
+git clone https://github.com/slavos1/railway-discord-bot-interview-test.git .
+git log --oneline -n3
+
+# MISE_PYTHON_COMPILE=false -> respect lock file, do not try to compile on Alpine
+MISE_PYTHON_COMPILE=false mise -E prod install --locked --monorepo
+EOS
+
+podman run --rm -ti -v "$TMPF":/tester docker.io/alpine sh /tester

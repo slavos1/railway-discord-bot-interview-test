@@ -1,6 +1,6 @@
 [tools]
 pnpm = "latest"
-node = "26"
+# node = "26"
 
 [tasks.dev]
 description = "run fe"

@@ -8,7 +8,7 @@ from .api import Message
 
 RESPOND_TO_MENTION = True
 ALWAYS_RESPOND = True
-API_POST = getenv("API_ROOT") + "/item"
+API_POST = getenv("RDB_API_ROOT") + "/item"
 
 bot = hikari.GatewayBot(
     token=getenv("DISCORD_TOKEN"),
