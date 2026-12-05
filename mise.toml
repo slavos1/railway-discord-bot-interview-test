@@ -1,0 +1,19 @@
+monorepo_root = true
+
+[monorepo]
+config_roots = ["be", "fe"]
+lockfile = true
+
+[env]
+_.file = ".env"
+API_ROOT = "http://localhost:9999/api"
+
+[tasks.fmt]
+description = "format files"
+tags = ['format']
+depends = ['fmt:toml', '//be:fmt', '//fe:fmt']
+
+[tasks."fmt:toml"]
+description = "format TOML files"
+tags = ['format']
+run = "taplo fmt *.toml **/*.toml"

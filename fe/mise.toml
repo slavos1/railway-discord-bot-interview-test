@@ -1,0 +1,13 @@
+[tools]
+pnpm = "latest"
+node = "26"
+
+[tasks.dev]
+description = "run fe"
+run = "pnpm dev"
+depends = ["fmt"]
+
+[tasks.fmt]
+description = "format JS files"
+tags = ['format']
+run = "pnpm lint --fix"

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "railway-bot-app"
+dynamic = ["version"]
+description = ''
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+keywords = []
+authors = [{ name = "U.N. Owen", email = "void@some.where" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = [
+  "hikari==2.7.0",
+  "loguru==0.8.0",
+  "fastapi[standard]==0.165.1",
+  "httpx<1",
+  "websockets==17.4",
+]
+
+[project.urls]
+Documentation = "https://github.com/U.N. Owen/railway-bot-app#readme"
+Issues = "https://github.com/U.N. Owen/railway-bot-app/issues"
+Source = "https://github.com/U.N. Owen/railway-bot-app"
+
+[tool.hatch.version]
+path = "src/railway_bot_app/__about__.py"
+
+[project.scripts]
+bot-cli = "railway_bot_app.bot:run"
+
+[tool.hatch.envs.default.scripts]
+bot = 'bot-cli {args}'
+api = 'fastapi run src/railway_bot_app/api.py {args}'
+
+# [tool.hatch.envs.default.env-vars]
+# PYTHONPATH = "."

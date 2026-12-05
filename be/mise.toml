@@ -1,0 +1,27 @@
+[tools]
+hatch = "latest"
+uv = "latest"
+
+[tasks.bot]
+description = "run bot"
+# run = "env|grep -E 'APP|DISC|KEY'"
+run = "hatch run bot"
+depends = ["fmt"]
+
+[tasks.api]
+description = "run api"
+run = "hatch run api --host 127.0.0.1 --port 9999 --reload"
+depends = ["fmt"]
+
+[tasks.fmt]
+description = "format Python files"
+tags = ['format']
+run = [
+  # format
+  "hatch check fmt --fix",
+  #lint
+  "hatch check code --fix",
+]
+
+[tasks.dev]
+depends = ['bot', 'api']
