@@ -31,4 +31,5 @@ run = [
 ]
 
 [tasks.dev]
+description = "run bot + api"
 depends = ['bot', 'api']

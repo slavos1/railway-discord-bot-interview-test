@@ -1,3 +1,3 @@
 #SHELL
 # for Railpack deploy
-exec mise -E prod run //be:api
+mise -E prod run //be:api
